@@ -3,9 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7fb">
-  <title>Nano Banana 3 · 투명 PNG 만들기</title>
+  <meta name="theme-color" content="#f5f7fa">
+  <title>나노바나나 3 API 활용 테스트</title>
   <style>
+    @font-face { font-family:"Noto Sans KR:Bold"; src:url("https://static.figma.com/font/NotoSansKR-VF_2") format("woff2"); font-style:normal; font-weight:700; font-display:swap; }
+    @font-face { font-family:"Noto Sans KR:Regular"; src:url("https://static.figma.com/font/NotoSansKR-VF_2") format("woff2"); font-style:normal; font-weight:400; font-display:swap; }
+    @font-face { font-family:"SF Pro:Condensed Bold"; src:url("https://static.figma.com/font/SF-Pro_1") format("woff2"); font-style:normal; font-weight:760; font-display:swap; }
+    @font-face { font-family:"SF Pro:Regular"; src:url("https://static.figma.com/font/SF-Pro_1") format("woff2"); font-style:normal; font-weight:400; font-display:swap; }
     :root {
       color-scheme: light;
       --ink: #17212b;
@@ -13,60 +17,61 @@
       --line: #e3e7ed;
       --paper: #fff;
       --bg: #f5f7fa;
-      --blue: #315fe8;
-      --blue-dark: #244bc0;
+      --accent: #4417ea;
+      --accent-dark: #3611bd;
       --green: #15745c;
       --shadow: 0 18px 50px rgba(27, 42, 69, .08);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --regular: "Noto Sans KR:Regular", system-ui, sans-serif;
+      --bold: "Noto Sans KR:Bold", system-ui, sans-serif;
+      font-family: var(--regular);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; color: var(--ink); background: var(--bg); }
-    button, textarea, select { font: inherit; }
+    body { margin: 0; min-height:100dvh; color: var(--ink); background: var(--bg); }
+    button, input, textarea, select { font: inherit; }
     button { cursor: pointer; }
-    .topbar { height: 66px; padding: 0 clamp(18px, 5vw, 72px); display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); background:rgba(255,255,255,.82); }
-    .brand { display:flex; align-items:center; gap:11px; font-size:14px; font-weight:750; letter-spacing:-.02em; }
-    .brand-mark { width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:#18243a;color:white;font-size:15px; }
-    .top-tag { font-size:12px; color:#536173; border:1px solid var(--line); border-radius:999px; padding:7px 11px; background:#fff; }
+    :is(button, input, textarea, select, a):focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    .topbar { min-height:66px; padding: 0 clamp(18px, 5vw, 72px); display:flex; gap:10px; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); background:rgba(255,255,255,.82); }
+    .brand { display:flex; align-items:center; gap:6px; font-family:"SF Pro:Condensed Bold", system-ui, sans-serif; font-variation-settings:"wdth" 100; font-size:21px; font-weight:750; letter-spacing:-.6456px; white-space:nowrap; }
+    .brand-mark { flex:none;width:43.5px;height:43.5px;display:grid;place-items:center;font-size:35.1px; }
+    .top-tag { font-family:"SF Pro:Regular", system-ui, sans-serif; font-variation-settings:"wdth" 100; font-size:12px; color:#536173; border:1px solid var(--line); border-radius:999px; padding:7px 11px; background:#fff; text-align:center; }
     main { max-width:1100px; margin:0 auto; padding:46px 24px 70px; }
     .intro { margin-bottom:28px; }
-    .eyebrow { color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase; }
-    h1 { font-size:clamp(29px, 4vw, 43px); letter-spacing:-.055em; line-height:1.08; margin:12px 0 11px; }
-    .intro p { color:var(--muted);max-width:670px;line-height:1.65;margin:0;font-size:15px; }
+    .eyebrow { color:var(--accent);font-family:var(--bold);font-size:11px;font-weight:800;letter-spacing:1.4945px;text-transform:uppercase; }
+    h1 { font-family:var(--bold);font-size:clamp(29px, 4vw, 43px);font-weight:700; letter-spacing:-1.9976px; line-height:1.08; margin:12px 0 11px; }
+    .intro p { color:var(--muted);max-width:670px;line-height:24.75px;margin:0;font-size:15px;letter-spacing:-.2344px; }
     .api-card { background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden; }
-    .api-body { padding:18px 20px;display:grid;grid-template-columns:minmax(240px,1fr) auto;gap:12px;align-items:end; }
-    .api-body input { width:100%;border:1px solid #dce2ea;border-radius:10px;padding:12px 13px;background:#fcfdff;font-size:13px;outline:none; }
-    .api-body input:focus { border-color:#8ba3fa;box-shadow:0 0 0 3px rgba(49,95,232,.12); }
-    .api-status { color:var(--muted);font-size:11px;line-height:1.45;margin:0;padding:0 20px 16px; }
+    .api-body { padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end; }
+    .api-body input { width:100%;border:1px solid #dce2ea;border-radius:10px;padding:12px 13px;background:#fcfdff;font-size:13px;line-height:15.5px; }
+    .api-status { color:var(--muted);font-size:11px;line-height:15.95px;letter-spacing:.0645px;margin:0;padding:0 20px 16px; }
     .api-status.ready { color:var(--green); }
     .layout { display:grid;grid-template-columns:minmax(0, .94fr) minmax(360px, 1.06fr);gap:20px;align-items:start; }
     .panel { background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden; }
-    .panel-head { padding:18px 21px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between; }
-    .panel-head h2 { font-size:14px;margin:0;letter-spacing:-.02em; }
-    .step { color:var(--muted);font-size:11px;font-weight:700; }
+    .panel-head { padding:18px 21px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:space-between; }
+    .panel-head h2 { font-family:var(--bold);font-size:14px;font-weight:700;line-height:17.5px;margin:0;letter-spacing:-.4304px; }
+    .step { color:var(--muted);font-family:var(--bold);font-size:11px;font-weight:700;letter-spacing:.0645px;text-align:right; }
     .form { padding:21px; }
-    label { display:block;font-size:12px;font-weight:750;margin:0 0 8px; }
-    .hint { color:var(--muted);font-size:11px;line-height:1.5;margin:7px 0 0; }
-    textarea { width:100%;min-height:145px;resize:vertical;border:1px solid #dce2ea;border-radius:11px;padding:13px 14px;line-height:1.55;color:var(--ink);outline:none;background:#fcfdff; }
-    textarea:focus,select:focus { border-color:#8ba3fa;box-shadow:0 0 0 3px rgba(49,95,232,.12); }
+    label { display:block;font-family:var(--bold);font-size:12px;font-weight:700;line-height:14px;margin:0 0 8px; }
+    .hint { color:var(--muted);font-size:11px;line-height:16.5px;letter-spacing:.0645px;margin:7px 0 0; }
+    textarea { width:100%;min-height:145px;resize:vertical;border:1px solid #dce2ea;border-radius:11px;padding:13px 14px;font-size:16px;line-height:24.8px;letter-spacing:-.3125px;color:var(--ink);background:#fcfdff; }
     .suggestions { display:flex;gap:7px;flex-wrap:wrap;margin:11px 0 22px; }
-    .chip { border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 10px;font-size:11px;color:#425066; }
-    .chip:hover { border-color:#9caddd;background:#f6f8ff; }
-    .settings { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 15px; }
-    select { width:100%;border:1px solid #dce2ea;border-radius:10px;padding:11px 10px;background:white;color:var(--ink);outline:none;font-size:13px; }
-    .alpha { padding:12px 13px;border:1px solid #d8eee7;background:#f4fbf8;border-radius:11px;display:flex;gap:11px;align-items:flex-start;margin:5px 0 18px; }
-    .alpha input { accent-color:var(--green);margin:2px 0 0; }
-    .alpha label { margin:0;font-size:12px; }
-    .alpha small { display:block;color:#56766b;font-size:11px;font-weight:450;margin-top:3px; }
+    .chip { border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 10px;font-size:11px;line-height:13px;letter-spacing:.0645px;color:#425066; }
+    .chip:hover { border-color:var(--accent);background:#f8f6ff; }
+    .settings { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 15px; }
+    select { appearance:none;width:100%;border:1px solid #dce2ea;border-radius:10px;padding:11px 24px 11px 13px;background:white url("/assets/118703c383cc8b4e.svg") right 5px center no-repeat;color:var(--ink);font-size:13px;line-height:17px;letter-spacing:-.0762px; }
+    .alpha { min-height:56px;padding:12px 13px;border:1px solid #d8eee7;background:radial-gradient(ellipse 50% 50% at center,#f6faff,#e1f5ff);border-radius:11px;display:flex;gap:11px;align-items:flex-start;margin:5px 0 18px;cursor:pointer; }
+    .alpha input { appearance:none;flex:none;width:13px;height:13px;margin:2px 0 0;border:1px solid var(--accent);border-radius:2px;background:white;cursor:pointer; }
+    .alpha input:checked { background:var(--accent) url("/assets/4c38c1254de109ef.svg") center no-repeat; }
+    .alpha small { display:block;color:#56766b;font-family:var(--regular);font-size:11px;font-weight:450;line-height:13px;letter-spacing:.0645px;margin-top:3px; }
     .button-row { display:flex;gap:10px;align-items:center; }
-    .primary { border:0;border-radius:10px;background:var(--blue);color:white;padding:12px 16px;font-weight:750;font-size:13px;box-shadow:0 5px 12px rgba(49,95,232,.2); }
-    .primary:hover { background:var(--blue-dark); }
+    .primary { border:0;border-radius:10px;background:var(--accent);color:white;padding:12px 16px;font-family:var(--bold);font-weight:700;font-size:13px;line-height:16.5px;letter-spacing:-.0762px;box-shadow:0 5px 12px rgba(49,95,232,.2); }
+    .primary:hover { background:var(--accent-dark); }
     .primary:disabled { opacity:.62;cursor:wait; }
     #generateButton { display:inline-flex;align-items:center;gap:8px; }
     #generateButton spiro-icon { display:inline-block;flex:none;font-size:16px; }
     #generateButton.is-generating spiro-icon { animation:generate-icon-spin .9s linear infinite; }
     @keyframes generate-icon-spin { to { transform:rotate(360deg); } }
-    .secondary { border:1px solid var(--line);border-radius:10px;background:white;color:#334155;padding:11px 13px;font-size:12px;font-weight:700; }
-    .status { min-height:20px;margin-top:12px;font-size:11px;color:var(--muted);line-height:1.45; }
+    .secondary { border:1px solid var(--line);border-radius:10px;background:white;color:#334155;padding:11px 13px;font-family:var(--bold);font-size:12px;font-weight:700;line-height:14px; }
+    .status { min-height:20px;margin-top:12px;font-size:11px;color:var(--muted);line-height:15.95px;letter-spacing:.0645px; }
     .status.error { color:#b42318; }
     .status.success { color:var(--green); }
     .preview-wrap { padding:20px; }
@@ -78,35 +83,36 @@
     .image-backdrop[hidden] { display:none; }
     .image-backdrop spiro-skeleton { width:84.62%;transform:scale(1.1818);transform-origin:center; }
     .empty { max-width:270px;text-align:center;padding:20px;color:#748195; }
-    .empty-icon { width:52px;height:52px;border-radius:15px;margin:0 auto 13px;display:grid;place-items:center;background:#fff;border:1px solid #e4e9ef;color:var(--blue);font-size:22px;box-shadow:0 5px 15px #1e293b0c; }
-    .empty strong { color:#344256;font-size:13px;display:block;margin-bottom:6px; }
-    .empty span { font-size:11px;line-height:1.55;display:block; }
+    .empty-icon { width:52px;height:52px;border-radius:15px;margin:0 auto 13px;display:grid;place-items:center;background:#fff;border:1px solid #e4e9ef;color:var(--accent);font-size:22px;letter-spacing:-.2578px;box-shadow:0 5px 15px #1e293b0c; }
+    .empty strong { color:#344256;font-family:var(--bold);font-size:13px;line-height:16.5px;letter-spacing:-.0762px;display:block;margin-bottom:6px; }
+    .empty span { font-size:11px;line-height:17.05px;letter-spacing:.0645px;display:block; }
     #resultImage { position:relative;z-index:1;max-width:100%;max-height:390px;object-fit:contain;display:none;background:transparent; }
     .result-bar { display:none;justify-content:space-between;align-items:center;padding-top:13px;gap:10px; }
     .file-meta { font-size:11px;color:var(--muted); }
     .download { text-decoration:none;display:inline-block;background:#17212b;color:#fff;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:750; }
-    .info { margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:14px; }
-    .note { border:1px solid var(--line);background:#fff;border-radius:14px;padding:15px 16px; }
-    .note h3 { font-size:12px;margin:0 0 7px; }
-    .note p { font-size:11px;color:var(--muted);line-height:1.6;margin:0; }
     .code-card { margin-top:14px;border:1px solid #263449;background:#111b2b;border-radius:14px;overflow:hidden;color:#e5edf8; }
-    .code-head { display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-bottom:1px solid #263449;font-size:11px;font-weight:700; }
-    .copy { border:1px solid #3b4a60;background:#1a293e;color:#e5edf8;border-radius:7px;padding:6px 9px;font-size:10px; }
-    pre { white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:14px 16px;font:11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#c9d6e8; }
-    .footer { margin-top:24px;color:#788496;font-size:10px;line-height:1.6; }
-    @media (max-width:800px) { main{padding:32px 16px 50px}.layout{grid-template-columns:1fr}.checker{min-height:300px}.info{grid-template-columns:1fr} }
+    .code-head { display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px 15px;border-bottom:1px solid #263449;font-family:var(--bold);font-size:11px;font-weight:700;letter-spacing:.0645px; }
+    .copy { border:1px solid #3b4a60;background:#1a293e;color:#e5edf8;border-radius:7px;padding:6px 9px;font-size:10px;line-height:12px;letter-spacing:.1172px;white-space:nowrap; }
+    .copy:focus-visible { outline-color:#c9d6e8; }
+    pre { white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:14px 16px;font:11px/17.6px var(--regular);color:#c9d6e8; }
+    .footer { margin:24px 0 10px;color:#788496;font-size:10px;line-height:16px;letter-spacing:.1172px; }
+    @media (max-width:800px) { main{padding:32px 16px 50px}.layout{grid-template-columns:minmax(0,1fr)}.checker{min-height:300px} }
+    @media (max-width:480px) { .topbar{padding-inline:12px}.api-body{grid-template-columns:minmax(0,1fr)}.api-body button{justify-self:start}.result-bar{flex-wrap:wrap} }
+    @media (pointer:coarse) { .primary,.secondary,.chip,.copy,.download,.api-body input,select{min-height:44px} }
+    @media (prefers-reduced-motion:reduce) { #generateButton.is-generating spiro-icon{animation:none} }
+    @media (forced-colors:active) { select,.alpha input{appearance:auto} }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand"><span class="brand-mark"><spiro-icon name="startstar" weight="auto" aria-hidden="true"></spiro-icon></span><span>Alf Bae Lab</span></div>
-    <span class="top-tag">Gemini API · Nano Banana 3</span>
+    <span class="top-tag">Produced by Alf Bae 2026</span>
   </header>
   <main>
     <section class="intro">
-      <div class="eyebrow">실습 01 · transparent asset</div>
-      <h1>투명 배경 PNG 만들기</h1>
-      <p>프롬프트로 에셋을 만들고, 배경 투명 옵션을 켜서 재사용 가능한 PNG로 출력합니다. 생성 중에는 스켈레톤 애니메이션을, 완료 후에는 단색 미리보기 배경을 표시합니다.</p>
+      <div class="eyebrow">실습· NANOBANANA API</div>
+      <h1>나노바나나 3 API 활용 테스트</h1>
+      <p>프롬프트로 에셋을 만들고, 배경 투명 옵션을 켜서 재사용 가능한 PNG로 출력합니다.</p>
     </section>
 
     <section class="api-card" aria-labelledby="apiTitle">
@@ -134,7 +140,7 @@
             <div><label for="ratio">화면 비율</label><select id="ratio"><option value="1:1" selected>1:1 · 정사각형</option><option value="3:2">3:2 · 가로</option><option value="2:3">2:3 · 세로</option><option value="4:3">4:3 · 가로</option><option value="3:4">3:4 · 세로</option><option value="16:9">16:9 · 와이드</option><option value="9:16">9:16 · 세로 와이드</option></select></div>
             <div><label for="size">출력 크기</label><select id="size"><option value="1K">1K · 빠른 시안</option><option value="2K" selected>2K · 일반 에셋</option><option value="4K">4K · 고해상도</option><option value="8K">8K · 대형 출력</option></select></div>
           </div>
-          <div class="alpha"><input type="checkbox" id="transparent" checked><div><label for="transparent">투명 배경으로 출력</label><small>투명 배경 옵션을 지정하면 PNG 형식으로 요청합니다.</small></div></div>
+          <label class="alpha"><input type="checkbox" id="transparent" aria-labelledby="transparentLabel" aria-describedby="transparentHint" checked><span><span id="transparentLabel">투명 배경으로 출력</span><small id="transparentHint">투명 배경 옵션을 지정하면 PNG 형식으로 요청합니다.</small></span></label>
           <div class="button-row"><button class="primary" id="generateButton" type="submit"><spiro-icon name="startstar" weight="auto" aria-hidden="true"></spiro-icon><span>이미지 생성</span></button><button class="secondary" id="resetButton" type="button">초기화</button></div>
           <div class="status" id="status" role="status" aria-live="polite">먼저 1단계에서 Gemini API 키를 입력해 주세요.</div>
         </form>
@@ -156,11 +162,6 @@
           <div class="result-bar" id="resultBar"><span class="file-meta" id="fileMeta">PNG · 투명 배경</span><a class="download" id="downloadLink" download="nano-banana-asset.png">PNG 다운로드 ↓</a></div>
         </div>
       </article>
-    </section>
-
-    <section class="info">
-      <div class="note"><h3>수업 포인트</h3><p>프롬프트만으로 투명도가 보장되는지 비교하고, 배경 옵션을 지정한 결과와 확인합니다. 단색 미리보기에서 확인한 뒤 PNG를 다른 디자인에 배치해 투명 영역을 점검합니다.</p></div>
-      <div class="note"><h3>키 보안 안내</h3><p>키는 저장소·쿠키·URL에 기록하지 않고 Google API 요청 헤더로 직접 전달합니다. 하지만 브라우저에서 직접 호출하는 방식은 개발자 도구나 브라우저 확장 프로그램에 키가 노출될 수 있습니다. 개인 실습용으로만 쓰고, 운영 서비스는 서버 프록시를 사용하세요.</p></div>
     </section>
 
     <section class="code-card">

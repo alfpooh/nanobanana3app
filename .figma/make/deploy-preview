@@ -2,7 +2,8 @@
 set -eu
 cd "$(dirname "$0")/../.."
 
-# The checked-in HTML is the whole site; its Spiro modules are hosted remotely.
+# Package the HTML and its local public assets.
 mkdir -p dist
 cp index.html dist/index.html
+cp -R public/. dist/
 exec figma make deploy-preview --build-dir dist

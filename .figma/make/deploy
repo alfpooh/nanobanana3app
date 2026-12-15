@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+
+# Match deploy-preview without touching the live site's files.
+mkdir -p dist
+cp index.html dist/index.html
+cp -R public/. dist/
+[[ -s dist/index.html ]]
+exec figma make deploy --build-dir dist

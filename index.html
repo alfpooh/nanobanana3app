@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Nano Banana 3 · 투명 PNG 만들기</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17212b;
+      --muted: #647181;
+      --line: #e3e7ed;
+      --paper: #fff;
+      --bg: #f5f7fa;
+      --blue: #315fe8;
+      --blue-dark: #244bc0;
+      --green: #15745c;
+      --shadow: 0 18px 50px rgba(27, 42, 69, .08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--bg); }
+    button, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    .topbar { height: 66px; padding: 0 clamp(18px, 5vw, 72px); display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); background:rgba(255,255,255,.82); }
+    .brand { display:flex; align-items:center; gap:11px; font-size:14px; font-weight:750; letter-spacing:-.02em; }
+    .brand-mark { width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:#18243a;color:white;font-size:15px; }
+    .top-tag { font-size:12px; color:#536173; border:1px solid var(--line); border-radius:999px; padding:7px 11px; background:#fff; }
+    main { max-width:1100px; margin:0 auto; padding:46px 24px 70px; }
+    .intro { margin-bottom:28px; }
+    .eyebrow { color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase; }
+    h1 { font-size:clamp(29px, 4vw, 43px); letter-spacing:-.055em; line-height:1.08; margin:12px 0 11px; }
+    .intro p { color:var(--muted);max-width:670px;line-height:1.65;margin:0;font-size:15px; }
+    .api-card { background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden; }
+    .api-body { padding:18px 20px;display:grid;grid-template-columns:minmax(240px,1fr) auto;gap:12px;align-items:end; }
+    .api-body input { width:100%;border:1px solid #dce2ea;border-radius:10px;padding:12px 13px;background:#fcfdff;font-size:13px;outline:none; }
+    .api-body input:focus { border-color:#8ba3fa;box-shadow:0 0 0 3px rgba(49,95,232,.12); }
+    .api-status { color:var(--muted);font-size:11px;line-height:1.45;margin:0;padding:0 20px 16px; }
+    .api-status.ready { color:var(--green); }
+    .layout { display:grid;grid-template-columns:minmax(0, .94fr) minmax(360px, 1.06fr);gap:20px;align-items:start; }
+    .panel { background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden; }
+    .panel-head { padding:18px 21px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between; }
+    .panel-head h2 { font-size:14px;margin:0;letter-spacing:-.02em; }
+    .step { color:var(--muted);font-size:11px;font-weight:700; }
+    .form { padding:21px; }
+    label { display:block;font-size:12px;font-weight:750;margin:0 0 8px; }
+    .hint { color:var(--muted);font-size:11px;line-height:1.5;margin:7px 0 0; }
+    textarea { width:100%;min-height:145px;resize:vertical;border:1px solid #dce2ea;border-radius:11px;padding:13px 14px;line-height:1.55;color:var(--ink);outline:none;background:#fcfdff; }
+    textarea:focus,select:focus { border-color:#8ba3fa;box-shadow:0 0 0 3px rgba(49,95,232,.12); }
+    .suggestions { display:flex;gap:7px;flex-wrap:wrap;margin:11px 0 22px; }
+    .chip { border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 10px;font-size:11px;color:#425066; }
+    .chip:hover { border-color:#9caddd;background:#f6f8ff; }
+    .settings { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 15px; }
+    select { width:100%;border:1px solid #dce2ea;border-radius:10px;padding:11px 10px;background:white;color:var(--ink);outline:none;font-size:13px; }
+    .alpha { padding:12px 13px;border:1px solid #d8eee7;background:#f4fbf8;border-radius:11px;display:flex;gap:11px;align-items:flex-start;margin:5px 0 18px; }
+    .alpha input { accent-color:var(--green);margin:2px 0 0; }
+    .alpha label { margin:0;font-size:12px; }
+    .alpha small { display:block;color:#56766b;font-size:11px;font-weight:450;margin-top:3px; }
+    .button-row { display:flex;gap:10px;align-items:center; }
+    .primary { border:0;border-radius:10px;background:var(--blue);color:white;padding:12px 16px;font-weight:750;font-size:13px;box-shadow:0 5px 12px rgba(49,95,232,.2); }
+    .primary:hover { background:var(--blue-dark); }
+    .primary:disabled { opacity:.62;cursor:wait; }
+    #generateButton { display:inline-flex;align-items:center;gap:8px; }
+    #generateButton spiro-icon { display:inline-block;flex:none;font-size:16px; }
+    #generateButton.is-generating spiro-icon { animation:generate-icon-spin .9s linear infinite; }
+    @keyframes generate-icon-spin { to { transform:rotate(360deg); } }
+    .secondary { border:1px solid var(--line);border-radius:10px;background:white;color:#334155;padding:11px 13px;font-size:12px;font-weight:700; }
+    .status { min-height:20px;margin-top:12px;font-size:11px;color:var(--muted);line-height:1.45; }
+    .status.error { color:#b42318; }
+    .status.success { color:var(--green); }
+    .preview-wrap { padding:20px; }
+    .checker { min-height:390px;border:1px solid #e1e6ee;border-radius:13px;overflow:hidden;display:grid;place-items:center;position:relative;background:transparent; }
+    .loading-skeleton { width:100%;min-height:390px;padding:0;display:grid;place-items:center;z-index:2; }
+    .loading-skeleton[hidden] { display:none; }
+    .loading-skeleton spiro-skeleton { width:87%;transform:scale(1.15);transform-origin:center; }
+    .image-backdrop { position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;z-index:0;pointer-events:none; }
+    .image-backdrop[hidden] { display:none; }
+    .image-backdrop spiro-skeleton { width:84.62%;transform:scale(1.1818);transform-origin:center; }
+    .empty { max-width:270px;text-align:center;padding:20px;color:#748195; }
+    .empty-icon { width:52px;height:52px;border-radius:15px;margin:0 auto 13px;display:grid;place-items:center;background:#fff;border:1px solid #e4e9ef;color:var(--blue);font-size:22px;box-shadow:0 5px 15px #1e293b0c; }
+    .empty strong { color:#344256;font-size:13px;display:block;margin-bottom:6px; }
+    .empty span { font-size:11px;line-height:1.55;display:block; }
+    #resultImage { position:relative;z-index:1;max-width:100%;max-height:390px;object-fit:contain;display:none;background:transparent; }
+    .result-bar { display:none;justify-content:space-between;align-items:center;padding-top:13px;gap:10px; }
+    .file-meta { font-size:11px;color:var(--muted); }
+    .download { text-decoration:none;display:inline-block;background:#17212b;color:#fff;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:750; }
+    .info { margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:14px; }
+    .note { border:1px solid var(--line);background:#fff;border-radius:14px;padding:15px 16px; }
+    .note h3 { font-size:12px;margin:0 0 7px; }
+    .note p { font-size:11px;color:var(--muted);line-height:1.6;margin:0; }
+    .code-card { margin-top:14px;border:1px solid #263449;background:#111b2b;border-radius:14px;overflow:hidden;color:#e5edf8; }
+    .code-head { display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-bottom:1px solid #263449;font-size:11px;font-weight:700; }
+    .copy { border:1px solid #3b4a60;background:#1a293e;color:#e5edf8;border-radius:7px;padding:6px 9px;font-size:10px; }
+    pre { white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:14px 16px;font:11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#c9d6e8; }
+    .footer { margin-top:24px;color:#788496;font-size:10px;line-height:1.6; }
+    @media (max-width:800px) { main{padding:32px 16px 50px}.layout{grid-template-columns:1fr}.checker{min-height:300px}.info{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark"><spiro-icon name="startstar" weight="auto" aria-hidden="true"></spiro-icon></span><span>Alf Bae Lab</span></div>
+    <span class="top-tag">Gemini API · Nano Banana 3</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow">실습 01 · transparent asset</div>
+      <h1>투명 배경 PNG 만들기</h1>
+      <p>프롬프트로 에셋을 만들고, 배경 투명 옵션을 켜서 재사용 가능한 PNG로 출력합니다. 생성 중에는 스켈레톤 애니메이션을, 완료 후에는 단색 미리보기 배경을 표시합니다.</p>
+    </section>
+
+    <section class="api-card" aria-labelledby="apiTitle">
+        <div class="panel-head"><h2 id="apiTitle">1단계 · Gemini API 키 입력</h2><span class="step">KEY · 이번 세션만</span></div>
+        <div class="api-body">
+          <div><label for="apiKeyInput">Gemini API 키</label><input id="apiKeyInput" type="password" placeholder="API 키를 입력하세요" autocomplete="new-password" autocapitalize="off" spellcheck="false" aria-describedby="apiStatus"></div>
+          <button class="primary" id="saveKeyButton" type="button">키 사용 시작</button>
+        </div>
+        <p class="api-status" id="apiStatus" role="status" aria-live="polite">키는 브라우저 메모리에서만 사용합니다. 저장 버튼을 누르면 입력 칸은 비워지고, 마지막 사용 후 1시간이 지나면 키를 지웁니다. 페이지를 새로 열면 다시 입력해야 합니다.</p>
+    </section>
+
+    <section class="layout">
+      <article class="panel">
+        <div class="panel-head"><h2>생성 설정</h2><span class="step">02 / PROMPT</span></div>
+        <form class="form" id="generateForm">
+          <label for="prompt">이미지 설명</label>
+          <textarea id="prompt" required maxlength="2000">투명 배경의 황동 나침반 게임 아이콘. 선명하고 깔끔한 외곽선, 중앙 정렬, 부드러운 금속 반사광, 그림자와 배경 장식은 없음.</textarea>
+          <p class="hint">무엇을 만들지, 재질·색상·구도·남길 여백을 구체적으로 적어보세요.</p>
+          <div class="suggestions" aria-label="프롬프트 예시">
+            <button type="button" class="chip" data-prompt="투명 배경의 파란 유리 물방울 아이콘. 단순한 형태, 선명한 외곽선, 중앙 정렬.">앱 아이콘</button>
+            <button type="button" class="chip" data-prompt="투명 배경의 수제 초콜릿 바 상품 컷아웃. 정면 제품 사진, 부드러운 스튜디오 조명, 패키지 글자 없음.">상품 컷아웃</button>
+            <button type="button" class="chip" data-prompt="투명 배경의 작은 우주 로봇 스티커. 친근한 표정, 선명한 색, 외곽선 포함.">스티커</button>
+          </div>
+          <div class="settings">
+            <div><label for="ratio">화면 비율</label><select id="ratio"><option value="1:1" selected>1:1 · 정사각형</option><option value="3:2">3:2 · 가로</option><option value="2:3">2:3 · 세로</option><option value="4:3">4:3 · 가로</option><option value="3:4">3:4 · 세로</option><option value="16:9">16:9 · 와이드</option><option value="9:16">9:16 · 세로 와이드</option></select></div>
+            <div><label for="size">출력 크기</label><select id="size"><option value="1K">1K · 빠른 시안</option><option value="2K" selected>2K · 일반 에셋</option><option value="4K">4K · 고해상도</option><option value="8K">8K · 대형 출력</option></select></div>
+          </div>
+          <div class="alpha"><input type="checkbox" id="transparent" checked><div><label for="transparent">투명 배경으로 출력</label><small>투명 배경 옵션을 지정하면 PNG 형식으로 요청합니다.</small></div></div>
+          <div class="button-row"><button class="primary" id="generateButton" type="submit"><spiro-icon name="startstar" weight="auto" aria-hidden="true"></spiro-icon><span>이미지 생성</span></button><button class="secondary" id="resetButton" type="button">초기화</button></div>
+          <div class="status" id="status" role="status" aria-live="polite">먼저 1단계에서 Gemini API 키를 입력해 주세요.</div>
+        </form>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head"><h2>결과 미리보기</h2><span class="step">03 / OUTPUT</span></div>
+        <div class="preview-wrap">
+          <div class="checker" id="checker">
+            <div class="loading-skeleton" id="loadingSkeleton" hidden>
+              <spiro-skeleton design="eyJ2IjoxLCJuYW1lIjoiIiwidyI6MjYwLCJoIjozMzAsImJsb2NrcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLCJ5IjotMSwidyI6MjYwLCJoIjozMzcsInIiOjE2fV0sIm1vdGlmIjp7InByZXNldCI6IiIsInR5cGUiOiJlcGkiLCJSIjo3LCJyIjoxLCJkIjoyLjYsInNpemUiOjcsImdhcCI6MTYsIndpZHRoIjoxLjEsInJvdCI6MCwiZWRnZSI6ImNsaXAiLCJmaXRUaGluIjp0cnVlfSwic3R5bGUiOnsiY29sb3IiOiIjYzBjYmRkIiwib3BhY2l0eSI6MC41NSwicGxhdGUiOjB9LCJhbmltIjp7InR5cGUiOiJ3YXZlIiwiZHVyYXRpb24iOjIsInN0YWdnZXIiOjAuMTIsImxvIjowLjIsImRpciI6Imx0ciJ9fQ" label="불러오는 중"></spiro-skeleton>
+            </div>
+            <div class="image-backdrop" id="imageBackdrop" aria-hidden="true" hidden>
+              <spiro-skeleton design="eyJ2IjoxLCJuYW1lIjoiIiwidyI6MjYwLCJoIjozMzAsImJsb2NrcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLCJ5IjotMSwidyI6MjYwLCJoIjozMzcsInIiOjE2fV0sIm1vdGlmIjp7InByZXNldCI6IiIsInR5cGUiOiJlcGkiLCJSIjo3LCJyIjoxLCJkIjoyLjYsInNpemUiOjcsImdhcCI6MTYsIndpZHRoIjoxLjEsInJvdCI6MCwiZWRnZSI6ImNsaXAiLCJmaXRUaGluIjp0cnVlfSwic3R5bGUiOnsiY29sb3IiOiIjYTViN2Q0Iiwib3BhY2l0eSI6MC41NSwicGxhdGUiOjB9LCJhbmltIjp7InR5cGUiOiJub25lIiwiZHVyYXRpb24iOjEsInN0YWdnZXIiOjAuMTIsImxvIjowLjIsImRpciI6Imx0ciJ9fQ==" label="투명 이미지 배경"></spiro-skeleton>
+            </div>
+            <div class="empty" id="emptyState"><div class="empty-icon">▧</div><strong>생성 결과가 여기에 표시됩니다</strong><span>생성이 완료되면 정지된 스켈레톤이 투명 영역의 배경으로 보입니다.</span></div>
+            <img id="resultImage" alt="Nano Banana 3로 생성한 이미지">
+          </div>
+          <div class="result-bar" id="resultBar"><span class="file-meta" id="fileMeta">PNG · 투명 배경</span><a class="download" id="downloadLink" download="nano-banana-asset.png">PNG 다운로드 ↓</a></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="info">
+      <div class="note"><h3>수업 포인트</h3><p>프롬프트만으로 투명도가 보장되는지 비교하고, 배경 옵션을 지정한 결과와 확인합니다. 단색 미리보기에서 확인한 뒤 PNG를 다른 디자인에 배치해 투명 영역을 점검합니다.</p></div>
+      <div class="note"><h3>키 보안 안내</h3><p>키는 저장소·쿠키·URL에 기록하지 않고 Google API 요청 헤더로 직접 전달합니다. 하지만 브라우저에서 직접 호출하는 방식은 개발자 도구나 브라우저 확장 프로그램에 키가 노출될 수 있습니다. 개인 실습용으로만 쓰고, 운영 서비스는 서버 프록시를 사용하세요.</p></div>
+    </section>
+
+    <section class="code-card">
+      <div class="code-head"><span>브라우저 → Gemini API 요청 예시</span><button class="copy" id="copyCode" type="button">코드 복사</button></div>
+      <pre id="codeBlock">const response = await fetch(
+  'https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-3:generateContent',
+  {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey // 메모리의 키, URL에 넣지 않음
+    },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        responseModalities: ['IMAGE'],
+        imageConfig: {
+          aspectRatio: '1:1', imageSize: '2K', background: 'transparent'
+        }
+      }
+    })
+  }
+);</pre>
+    </section>
+    <p class="footer">보안 한계: 브라우저에서 Google API를 직접 호출하면 키가 브라우저의 런타임과 네트워크 검사 도구에서 완전히 숨겨지지는 않습니다. 개인·수업 실습용으로 제한하고, 공개 서비스에서는 인증된 서버 프록시와 서버 측 비밀 저장소를 사용하세요. 페이지를 닫거나 새로고침하면 키는 유지되지 않습니다. 브라우저의 CORS 제한을 피하려면 이 HTML을 file://로 열기보다 localhost 또는 HTTPS 웹서버에서 제공하세요. 로딩 애니메이션은 제공된 Spiro Skeleton 외부 모듈을 사용합니다.</p>
+  </main>
+<script type="module" src="https://spiroicons.netlify.app/lib/spiro-skeleton.js"></script>
+<script type="module" src="https://spiroicons.netlify.app/lib/spiro-icons.js"></script>
+<script>
+  const form = document.getElementById('generateForm');
+  const promptField = document.getElementById('prompt');
+  const apiKeyInput = document.getElementById('apiKeyInput');
+  const apiStatus = document.getElementById('apiStatus');
+  const saveKeyButton = document.getElementById('saveKeyButton');
+  let apiKeyInMemory = null;
+  let apiKeyExpiresAt = 0;
+  let keyExpiryTimer = null;
+  const KEY_TTL_MS = 60 * 60 * 1000;
+
+  function clearApiKey(message = '키가 지워졌습니다. 다시 사용하려면 API 키를 입력하세요.') {
+    apiKeyInMemory = null;
+    apiKeyExpiresAt = 0;
+    if (keyExpiryTimer) clearTimeout(keyExpiryTimer);
+    keyExpiryTimer = null;
+    apiKeyInput.value = '';
+    apiStatus.textContent = message;
+    apiStatus.className = 'api-status';
+  }
+
+  function armKeyExpiry() {
+    if (keyExpiryTimer) clearTimeout(keyExpiryTimer);
+    apiKeyExpiresAt = Date.now() + KEY_TTL_MS;
+    keyExpiryTimer = setTimeout(() => clearApiKey('마지막 사용 후 1시간이 지나 키를 메모리에서 지웠습니다. 다시 입력해 주세요.'), KEY_TTL_MS);
+  }
+
+  saveKeyButton.addEventListener('click', () => {
+    const enteredKey = apiKeyInput.value.trim();
+    if (!enteredKey) {
+      apiStatus.textContent = 'API 키를 입력한 뒤 키 사용 시작을 눌러주세요.';
+      apiStatus.className = 'api-status';
+      apiKeyInput.focus();
+      return;
+    }
+    apiKeyInMemory = enteredKey;
+    apiKeyInput.value = '';
+    armKeyExpiry();
+    apiStatus.textContent = '키를 메모리에서 사용 중입니다. 마지막 사용 후 1시간 또는 페이지를 닫을 때 지워집니다.';
+    apiStatus.className = 'api-status ready';
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && apiKeyInMemory && Date.now() >= apiKeyExpiresAt) {
+      clearApiKey('마지막 사용 후 1시간이 지나 키를 메모리에서 지웠습니다. 다시 입력해 주세요.');
+    }
+  });
+  window.addEventListener('pagehide', () => clearApiKey('페이지를 닫으면 키를 유지하지 않습니다. 다시 열어 입력해 주세요.'));
+  const ratioField = document.getElementById('ratio');
+  const sizeField = document.getElementById('size');
+  const transparentField = document.getElementById('transparent');
+  const button = document.getElementById('generateButton');
+  const statusBox = document.getElementById('status');
+  const resultImage = document.getElementById('resultImage');
+  const emptyState = document.getElementById('emptyState');
+  const loadingSkeleton = document.getElementById('loadingSkeleton');
+  const imageBackdrop = document.getElementById('imageBackdrop');
+  const checker = document.getElementById('checker');
+  const resultBar = document.getElementById('resultBar');
+  const downloadLink = document.getElementById('downloadLink');
+  const fileMeta = document.getElementById('fileMeta');
+  let currentObjectUrl = null;
+
+  document.querySelectorAll('.chip').forEach((chip) => {
+    chip.addEventListener('click', () => { promptField.value = chip.dataset.prompt; promptField.focus(); });
+  });
+
+  document.getElementById('resetButton').addEventListener('click', () => {
+    promptField.value = '';
+    ratioField.value = '1:1';
+    sizeField.value = '2K';
+    transparentField.checked = true;
+    statusBox.textContent = '설정을 초기화했습니다.';
+    statusBox.className = 'status';
+  });
+
+  document.getElementById('copyCode').addEventListener('click', async (event) => {
+    const copyButton = event.currentTarget; // await 이후에는 currentTarget이 null이 됨
+    const code = document.getElementById('codeBlock').textContent;
+    try {
+      await navigator.clipboard.writeText(code);
+      copyButton.textContent = '복사 완료';
+      setTimeout(() => { copyButton.textContent = '코드 복사'; }, 1400);
+    } catch {
+      statusBox.textContent = '클립보드 복사에 실패했습니다. 코드를 직접 선택해 복사해 주세요.';
+      statusBox.className = 'status error';
+    }
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!promptField.value.trim()) return;
+    if (!apiKeyInMemory || Date.now() >= apiKeyExpiresAt) {
+      clearApiKey('키가 없거나 만료됐습니다. API 키를 다시 입력해 주세요.');
+      apiKeyInput.focus();
+      statusBox.textContent = '먼저 1단계에서 API 키를 입력해 주세요.';
+      statusBox.className = 'status error';
+      return;
+    }
+    button.disabled = true;
+    button.classList.add('is-generating');
+    button.setAttribute('aria-busy', 'true');
+    statusBox.textContent = 'Google Gemini API에 생성 요청을 보내고 있습니다.';
+    statusBox.className = 'status';
+    checker.classList.remove('is-checkerboard');
+    imageBackdrop.hidden = true;
+    emptyState.style.display = 'none';
+    resultImage.style.display = 'none';
+    loadingSkeleton.hidden = false;
+    resultBar.style.display = 'none';
+
+    try {
+      armKeyExpiry();
+      const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-3:generateContent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKeyInMemory },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: promptField.value.trim() }] }],
+          generationConfig: {
+            responseModalities: ['IMAGE'],
+            imageConfig: {
+              aspectRatio: ratioField.value,
+              imageSize: sizeField.value,
+              background: transparentField.checked ? 'transparent' : 'opaque'
+            }
+          }
+        })
+      });
+      if (!response.ok) {
+        let reason = `Google API 응답 오류 (${response.status})`;
+        try { const errorData = await response.json(); reason = errorData.error?.message || reason; } catch {}
+        throw new Error(reason);
+      }
+      const data = await response.json();
+      const imagePart = data.candidates?.flatMap(candidate => candidate.content?.parts || []).find(part => part.inlineData?.data);
+      if (!imagePart) throw new Error('응답에서 이미지 데이터를 찾지 못했습니다. 프롬프트나 모델 응답을 확인해 주세요.');
+      const mimeType = imagePart.inlineData.mimeType || 'image/png';
+      const imageBase64 = imagePart.inlineData.data;
+      const imageUrl = `data:${mimeType};base64,${imageBase64}`;
+      resultImage.src = imageUrl;
+      resultImage.style.display = 'block';
+      loadingSkeleton.hidden = true;
+      imageBackdrop.hidden = false;
+      emptyState.style.display = 'none';
+      resultBar.style.display = 'flex';
+      downloadLink.href = imageUrl;
+      downloadLink.download = transparentField.checked ? 'nano-banana-transparent.png' : 'nano-banana-image.png';
+      fileMeta.textContent = `${mimeType.toUpperCase()} · ${sizeField.value} · ${transparentField.checked ? '투명 배경' : '불투명 배경'}`;
+      statusBox.textContent = '완료했습니다. 정지된 스켈레톤이 투명 영역 아래에 표시됩니다. PNG를 내려받으세요.';
+      statusBox.className = 'status success';
+    } catch (error) {
+      loadingSkeleton.hidden = true;
+      imageBackdrop.hidden = true;
+      checker.classList.remove('is-checkerboard');
+      emptyState.style.display = 'block';
+      resultImage.style.display = 'none';
+      resultBar.style.display = 'none';
+      statusBox.textContent = error.message.includes('Failed to fetch')
+        ? 'Google API에 연결할 수 없습니다. 네트워크, 브라우저 CORS 정책, 키 권한을 확인하세요.'
+        : `생성에 실패했습니다: ${error.message}`;
+      statusBox.className = 'status error';
+    } finally {
+      button.disabled = false;
+      button.classList.remove('is-generating');
+      button.removeAttribute('aria-busy');
+    }
+  });
+</script>
+</body>
+</html>

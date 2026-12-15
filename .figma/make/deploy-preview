@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/../.."
+
+# The checked-in HTML is the whole site; its Spiro modules are hosted remotely.
+mkdir -p dist
+cp index.html dist/index.html
+exec figma make deploy-preview --build-dir dist

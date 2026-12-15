@@ -1,0 +1,3 @@
+#!/bin/sh
+# This static site has no project dependencies to install.
+exit 0

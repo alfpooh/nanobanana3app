@@ -1,10 +1,10 @@
 {
   "command": "dev",
   "root": "/workspaces/default/code",
-  "configFile": null,
+  "configFile": "/workspaces/default/code/.figma/make/vite.config.mjs",
   "mode": "development",
-  "pid": 2106,
-  "startTime": "linux:1797322094:72452",
+  "pid": 1890,
+  "startTime": "linux:1797326165:121351",
   "urls": {
     "local": [
       "http://localhost:3000/"
